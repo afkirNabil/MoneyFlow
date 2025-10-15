@@ -62,7 +62,7 @@ function actualizarGrafico(gastosMensuales, categorias, ahorro) {
     const ctx = document.getElementById('gastosChart').getContext('2d');
     
     const data = {
-        labels: ['Gastos Mensuales (Auto)', ...Object.keys(categorias), 'Ahorro'],
+        labels: ['Gastos Mensuales Fijos', ...Object.keys(categorias), 'Ahorro'],
         datasets: [{
             data: [gastosMensuales, ...Object.values(categorias), Math.max(0, ahorro)],
             backgroundColor: [

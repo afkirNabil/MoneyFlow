@@ -117,6 +117,9 @@ input:focus, select:focus {
 .summary-card.disponible {
     border-left-color: #17a2b8;
 }
+.summary-card.cartera {
+    border-left-color: #8b4513;
+}
 .summary-label {
     font-size: 12px;
     color: #6c757d;
