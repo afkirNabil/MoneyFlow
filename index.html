@@ -3,226 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plantilla Control Financiero</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 20px;
-            min-height: 100vh;
-        }
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-        h1 {
-            color: #667eea;
-            margin-bottom: 10px;
-            font-size: 28px;
-        }
-        .subtitle {
-            color: #666;
-            margin-bottom: 25px;
-            font-size: 14px;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-            margin-bottom: 25px;
-        }
-        .section {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 12px;
-            border: 2px solid #e9ecef;
-        }
-        .section.full {
-            grid-column: 1 / -1;
-        }
-        h2 {
-            color: #495057;
-            font-size: 18px;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        h2::before {
-            content: '';
-            width: 4px;
-            height: 20px;
-            background: #667eea;
-            border-radius: 2px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        th {
-            background: #667eea;
-            color: white;
-            padding: 12px 8px;
-            text-align: left;
-            font-weight: 600;
-            font-size: 13px;
-        }
-        td {
-            padding: 10px 8px;
-            border-bottom: 1px solid #e9ecef;
-            font-size: 14px;
-        }
-        tr:last-child td {
-            border-bottom: none;
-        }
-        tr:hover {
-            background: #f8f9fa;
-        }
-        input, select {
-            width: 100%;
-            padding: 6px;
-            border: 1px solid #dee2e6;
-            border-radius: 4px;
-            font-size: 13px;
-        }
-        input:focus, select:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-        .summary {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-top: 15px;
-        }
-        .summary-card {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #667eea;
-        }
-        .summary-card.income {
-            border-left-color: #28a745;
-        }
-        .summary-card.expense {
-            border-left-color: #dc3545;
-        }
-        .summary-card.balance {
-            border-left-color: #ffc107;
-        }
-        .summary-card.disponible {
-            border-left-color: #17a2b8;
-        }
-        .summary-label {
-            font-size: 12px;
-            color: #6c757d;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 5px;
-        }
-        .summary-value {
-            font-size: 24px;
-            font-weight: bold;
-            color: #212529;
-        }
-        .add-btn {
-            background: #667eea;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 13px;
-            margin-top: 10px;
-            transition: background 0.2s;
-        }
-        .add-btn:hover {
-            background: #5568d3;
-        }
-        .delete-btn {
-            background: #dc3545;
-            color: white;
-            border: none;
-            padding: 4px 8px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 12px;
-        }
-        .delete-btn:hover {
-            background: #c82333;
-        }
-        .chart-container {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            height: 300px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        canvas {
-            max-height: 100%;
-        }
-        .instrucciones {
-            background: #e7f3ff;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border-left: 4px solid #0066cc;
-            font-size: 13px;
-            color: #004a99;
-        }
-        .semanas-input {
-            background: white;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .semanas-input label {
-            font-weight: 600;
-            font-size: 14px;
-        }
-        .semanas-input input {
-            width: 80px;
-        }
-        .formula-info {
-            background: #fff3cd;
-            padding: 10px;
-            border-radius: 6px;
-            font-size: 12px;
-            margin-top: 10px;
-            border-left: 3px solid #ffc107;
-        }
-    </style>
+    <title>MoneyFlow - Personal Finance Tracker</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
-        <h1>Control Financiero Mensual</h1>
-        <p class="subtitle">Plantilla para Google Sheets - Copia la estructura a tu hoja de cálculo</p>
-        
-        <div class="instrucciones">
-            <strong>📋 Estructura para Google Sheets:</strong><br>
-            • Crea una hoja para cada mes (Enero, Febrero, etc.)<br>
-            • <strong>Gastos Mensuales</strong> se calculan automáticamente: (Ingresos × 0.33) + (20€ × Semanas) + 100€<br>
-            • Las otras categorías son donde registras tus gastos reales
-        </div>
+        <h1>💰 MoneyFlow</h1>
+        <p class="subtitle">Control de ingresos y gastos mensual</p>
 
         <div class="grid">
             <div class="section">
@@ -258,6 +45,11 @@
                     <label>Semanas del mes:</label>
                     <input type="number" id="numSemanas" value="4" min="4" max="5" onchange="calcularTotales()">
                 </div>
+                <div class="semanas-input">
+                    <label>💳 Saldo inicial cartera:</label>
+                    <input type="number" id="saldoInicialCartera" value="210" step="0.01" onchange="calcularTotales()">
+                    <span style="font-size: 12px; color: #6c757d;">€</span>
+                </div>
                 <div class="summary">
                     <div class="summary-card income">
                         <div class="summary-label">Total Ingresos</div>
@@ -284,8 +76,12 @@
                             <strong id="catGrandes">0.00€</strong>
                         </div>
                         <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-                            <span>Cartera:</span>
+                            <span>Cartera (gastado):</span>
                             <strong id="catCartera">0.00€</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 6px; padding: 6px; background: #e8f5e9; border-radius: 4px;">
+                            <span>💳 Saldo cartera restante:</span>
+                            <strong id="saldoCarteraRestante" style="color: #28a745;">210.00€</strong>
                         </div>
                         <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
                             <span>Cenas/Almuerzos:</span>
@@ -352,140 +148,6 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
-    <script>
-        let chart = null;
-
-        function calcularTotales() {
-            const ingresosRows = document.querySelectorAll('#ingresosTable tbody tr');
-            let totalIngresos = 0;
-            
-            ingresosRows.forEach(row => {
-                const horas = parseFloat(row.querySelector('.horas').value) || 0;
-                const tarifa = parseFloat(row.querySelector('.tarifa').value) || 0;
-                const propina = parseFloat(row.querySelector('.propina').value) || 0;
-                const total = (horas * tarifa) + propina;
-                
-                row.querySelector('.total-ingreso').textContent = total.toFixed(2) + '€';
-                totalIngresos += total;
-            });
-
-            // Calcular Gastos Mensuales automáticamente
-            const numSemanas = parseInt(document.getElementById('numSemanas').value) || 4;
-            const gastosMensuales = (totalIngresos * 0.33) + (20 * numSemanas) + 100;
-            
-            document.getElementById('semanasText').textContent = numSemanas;
-
-            // Calcular otras categorías
-            const gastosRows = document.querySelectorAll('#gastosTable tbody tr');
-            const categorias = {
-                'Gastos Grandes': 0,
-                'Cartera': 0,
-                'Cenas/Almuerzos': 0,
-                'Inversión': 0
-            };
-
-            gastosRows.forEach(row => {
-                const cantidad = parseFloat(row.querySelector('.cantidad-gasto').value) || 0;
-                const categoria = row.querySelector('.categoria').value;
-                categorias[categoria] += cantidad;
-            });
-
-            const totalOtrosGastos = Object.values(categorias).reduce((a, b) => a + b, 0);
-            const disponible = totalIngresos - gastosMensuales;
-            const ahorroFinal = disponible - totalOtrosGastos;
-
-            document.getElementById('totalIngresos').textContent = totalIngresos.toFixed(2) + '€';
-            document.getElementById('gastosMensuales').textContent = gastosMensuales.toFixed(2) + '€';
-            document.getElementById('disponible').textContent = disponible.toFixed(2) + '€';
-            
-            document.getElementById('catGrandes').textContent = categorias['Gastos Grandes'].toFixed(2) + '€';
-            document.getElementById('catCartera').textContent = categorias['Cartera'].toFixed(2) + '€';
-            document.getElementById('catCenas').textContent = categorias['Cenas/Almuerzos'].toFixed(2) + '€';
-            document.getElementById('catInversion').textContent = categorias['Inversión'].toFixed(2) + '€';
-            document.getElementById('totalOtrosGastos').textContent = totalOtrosGastos.toFixed(2) + '€';
-            document.getElementById('ahorroFinal').textContent = ahorroFinal.toFixed(2) + '€';
-
-            actualizarGrafico(gastosMensuales, categorias, ahorroFinal);
-        }
-
-        function actualizarGrafico(gastosMensuales, categorias, ahorro) {
-            const ctx = document.getElementById('gastosChart').getContext('2d');
-            
-            const data = {
-                labels: ['Gastos Mensuales (Auto)', ...Object.keys(categorias), 'Ahorro'],
-                datasets: [{
-                    data: [gastosMensuales, ...Object.values(categorias), Math.max(0, ahorro)],
-                    backgroundColor: [
-                        '#dc3545',
-                        '#764ba2',
-                        '#f093fb',
-                        '#4facfe',
-                        '#43e97b',
-                        '#28a745'
-                    ]
-                }]
-            };
-
-            if (chart) {
-                chart.destroy();
-            }
-
-            chart = new Chart(ctx, {
-                type: 'doughnut',
-                data: data,
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: {
-                            position: 'right',
-                        },
-                        title: {
-                            display: false
-                        }
-                    }
-                }
-            });
-        }
-
-        function addIngresoRow() {
-            const tbody = document.querySelector('#ingresosTable tbody');
-            const newRow = tbody.rows[0].cloneNode(true);
-            newRow.querySelectorAll('input').forEach(input => {
-                if (input.type === 'date') input.value = '';
-                else if (input.classList.contains('horas')) input.value = '9';
-                else input.value = '';
-            });
-            tbody.appendChild(newRow);
-            attachEventListeners();
-        }
-
-        function addGastoRow() {
-            const tbody = document.querySelector('#gastosTable tbody');
-            const newRow = tbody.rows[0].cloneNode(true);
-            newRow.querySelectorAll('input').forEach(input => input.value = '');
-            tbody.appendChild(newRow);
-            attachEventListeners();
-        }
-
-        function deleteRow(btn) {
-            const row = btn.closest('tr');
-            const tbody = row.parentElement;
-            if (tbody.rows.length > 1) {
-                row.remove();
-                calcularTotales();
-            }
-        }
-
-        function attachEventListeners() {
-            document.querySelectorAll('input, select').forEach(element => {
-                element.removeEventListener('input', calcularTotales);
-                element.addEventListener('input', calcularTotales);
-            });
-        }
-
-        attachEventListeners();
-        calcularTotales();
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
